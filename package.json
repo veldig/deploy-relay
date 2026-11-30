@@ -1,0 +1,19 @@
+{
+  "name": "deploy-relay",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test eval/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}
