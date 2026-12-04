@@ -20,13 +20,18 @@ const issueKey = /^[A-Z][A-Z0-9_]{1,30}-[1-9][0-9]{0,15}$/;
 const deploymentId = /^deploy-[a-z0-9]+(?:-[a-z0-9]+)+$/;
 const runbookLabel = /^runbook-([1-9][0-9]{0,19})$/;
 
+export function jiraSiteOrigin(url: string): string | undefined {
+  const parsed = URL.parse(url);
+  if (parsed?.protocol === 'https:' && parsed.hostname.endsWith('.atlassian.net')) return parsed.origin;
+}
+
 function source(issue: Issue) {
-  const apiUrl = new URL(issue.self);
-  if (apiUrl.protocol !== 'https:' || !apiUrl.hostname.endsWith('.atlassian.net') ||
+  const origin = jiraSiteOrigin(issue.self);
+  if (!origin ||
       !issueKey.test(issue.key) || !issue.fields.summary?.trim()) {
     throw new Error('Invalid Jira evidence');
   }
-  return { key: issue.key, summary: issue.fields.summary, url: apiUrl.origin + '/browse/' + issue.key };
+  return { key: issue.key, summary: issue.fields.summary, url: origin + '/browse/' + issue.key };
 }
 
 function needsEvidence(reason: string, question: string, issues: Issue[] = []) {
