@@ -2,6 +2,8 @@
 
 Deploy Relay gives an on-call engineer one sourced next action after a failed deployment. In Rovo Chat, enter a deployment ID or a Jira incident key. The Forge action resolves the incident, opens its Confluence runbook, and returns the single step written by the runbook owner. When it cannot establish the evidence, it asks one question before recommending anything. A plain Jira lookup returns the issue summary and link.
 
+[37-second demo](https://www.youtube.com/watch?v=rShJMEkSJII) · [Codegeist submission](https://devpost.com/software/deploy-relay)
+
 ## Run the local checks
 
 Use Node.js 24. Run `npm ci`, `npm run typecheck`, and `npm test` in this directory. Fixtures cover a Jira summary, both triage entry points, competing issues, a missing incident, a missing or inaccessible runbook, multiple next actions, and incomplete search results. These exercise the action logic and verify citation targets against synthetic data. The live acceptance checks below cover Rovo's tool selection, output, permissions, and clickable links.
