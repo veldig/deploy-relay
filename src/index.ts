@@ -1,5 +1,5 @@
 import api, { route } from '@forge/api';
-import { readEvidence, type EvidenceReader, type Issue, type Runbook } from './evidence.ts';
+import { readEvidence, type EvidenceReader, type Issue, type Runbook } from './evidence';
 
 const fields = 'summary,labels';
 const options = { headers: { Accept: 'application/json' } };
